@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pawan Kumar Sharma | Electronics and edge-AI projects</title>
+<meta name="description" content="Portfolio of Pawan Kumar Sharma, B.Tech ECE student at SIET Nilokheri. Electronics and edge-AI projects, starting with Suryajal Guardian for solar irrigation pumps.">
+<meta property="og:title" content="Pawan Kumar Sharma | Electronics and edge-AI projects">
+<meta property="og:description" content="Projects by an ECE student, starting with Suryajal Guardian: Edge-AI for solar irrigation pumps.">
+<meta name="claude:search" content="Personal portfolio site listing engineering projects with a short description, status, tags and links for each. Has an about section, a project grid and a detail page per project. Similar to a student developer portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☀️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f8;--surface:#fff;--ink:#0f1a22;--muted:#4b6270;--line:#d5e0e6;--accent:#0b6b80;--sun:#b36b00;--ok:#1d7a4c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141a;--surface:#121f27;--ink:#eaf2f6;--muted:#a6bac6;--line:#243946;--accent:#6cc4da;--sun:#ffb62e;--ok:#4fd49a}}
+:root[data-theme="dark"]{--bg:#0b141a;--surface:#121f27;--ink:#eaf2f6;--muted:#a6bac6;--line:#243946;--accent:#6cc4da;--sun:#ffb62e;--ok:#4fd49a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:36px 20px 56px}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);font-weight:800}
+h2{font-size:1.5rem;font-weight:800;margin:40px 0 12px}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0 0 12px;max-width:64ch}
+.role{color:var(--muted);font-size:1.1rem;margin:10px 0 14px}
+.trace{width:100%;height:auto;display:block;margin:18px 0 6px}
+.trace polyline{fill:none;stroke:var(--accent);stroke-width:2.5}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;border:1.5px solid var(--accent);border-radius:999px;padding:6px 18px;text-decoration:none;font-weight:600;color:var(--accent);background:transparent}
+.btn.fill{background:var(--accent);color:var(--bg)}
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--muted);margin:0}
+.card a.more{margin-top:auto;font-weight:600}
+.badge{display:inline-block;border-radius:6px;padding:1px 10px;font-size:.9rem;font-weight:600;border:1px solid var(--sun);color:var(--sun)}
+.badge.done{border-color:var(--ok);color:var(--ok)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.9rem;color:var(--muted)}
+.back{display:inline-block;margin-bottom:18px;font-weight:600}
+.sec ul{margin:0 0 12px;padding-left:22px}
+.sec li{margin-bottom:6px}
+footer{margin-top:56px;color:var(--muted);font-size:.95rem}
+.empty{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* =========================================================
+   EDIT THIS BLOCK: your details and your projects.
+   To add a project, copy one { ... } block inside PROJECTS
+   and change the text. "id" must use only a-z, 0-9 and -.
+   ========================================================= */
+const PROFILE = {
+  name: "Pawan Kumar Sharma",
+  role: "B.Tech student, Electronics and Communication Engineering, SIET Nilokheri",
+  place: "Karnal, Haryana",
+  intro: "I build electronics and edge-AI ideas that solve practical problems. My current project reads a solar pump’s electrical signal to spot trouble early.",
+  skills: ["ESP32", "Signal processing (FFT, STFT)", "Python", "Streamlit and Plotly"],
+  github: "",     // e.g. "https://github.com/yourname"
+  linkedin: "",   // e.g. "https://www.linkedin.com/in/yourname"
+  email: ""       // e.g. "you@example.com"
+};
+
+const PROJECTS = [
+  {
+    id: "suryajal-guardian",
+    title: "Suryajal Guardian",
+    tagline: "Edge-AI that tells a farmer why a solar pump’s water flow dropped, using the pump’s own electrical signal.",
+    status: "Concept stage",          // use "Completed" for a finished project
+    tags: ["Edge-AI", "ESP32", "Solar pumps", "Signal analysis"],
+    links: [
+      // { label: "Live dashboard", url: "https://your-app.streamlit.app" },
+      // { label: "Demo video", url: "https://youtu.be/..." },
+      // { label: "Source code", url: "https://github.com/yourname/repo" }
+    ],
+    sections: [
+      { h: "The problem", p: "Haryana has more than 1.58 lakh solar pumps (July 2025 media report). A pipe restriction or low water level cuts the water delivered while the pump keeps running. RMS monitoring reports power and water output every 15 minutes, but not why the flow dropped." },
+      { h: "The idea", p: "Read the pump’s voltage and current on a small ESP32 device, extract signal features, and flag abnormal hydraulic operation early. It is a retrofit layer over existing RMS monitoring." },
+      { h: "How it works", list: ["Voltage and current sensors sample the pump’s electrical signal.", "An ESP32 extracts RMS, crest factor, FFT and STFT features on the device.", "A lightweight model (Random Forest or XGBoost, proposed) flags abnormal hydraulic load.", "The device shows an anomaly and raises an alert: a buzzer or LED, SMS or a missed call (proposed)."] },
+      { h: "Where it stands", list: ["Ready: concept and system design, and a dashboard demo with synthetic data.", "Still to do: build the 24V lab rig, measure precision and recall, test on real pump data in Karnal, and measure farmer loss in a survey."] },
+      { h: "Prototype plan", p: "Three months to a validated 24V rig with a budget of ₹9,000 and no salaries. Mentor: Dr. Shiv Kumar Goel, SIET Nilokheri. Presented at Haryana IDEATHON 2026." },
+      { h: "A note on the demo", p: "All readings, waveforms and condition labels in the dashboard are synthetic illustrations. No accuracy has been measured yet." }
+    ]
+  }
+  /* Copy the block above (from { to }) and add a comma before it to add another project. */
+];
+
+/* ---------------- nothing below needs editing ---------------- */
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const safeUrl = u => /^(https?:|mailto:)/i.test(u) ? u : "#";
+const badge = s => `<span class="badge${/complete|live|done/i.test(s) ? " done" : ""}">${esc(s)}</span>`;
+const tags = t => `<div class="tags">${(t || []).map(x => `<span>${esc(x)}</span>`).join("")}</div>`;
+
+function trace() {
+  const pts = [];
+  for (let x = 0; x <= 600; x += 3) pts.push(x + "," + (30 - 20 * Math.sin(x / 600 * 6 * Math.PI) * (1 + 0.25 * Math.sin(x / 90))).toFixed(1));
+  return `<svg class="trace" viewBox="0 0 600 60" role="img" aria-label="Decorative signal waveform"><polyline points="${pts.join(" ")}"/></svg>`;
+}
+
+function profileLinks() {
+  const l = [];
+  if (PROFILE.github) l.push(["GitHub", PROFILE.github]);
+  if (PROFILE.linkedin) l.push(["LinkedIn", PROFILE.linkedin]);
+  if (PROFILE.email) l.push(["Email", "mailto:" + PROFILE.email]);
+  return l.length ? `<div class="links">${l.map(([n, u]) => `<a class="btn" href="${esc(safeUrl(u))}" rel="noopener">${n}</a>`).join("")}</div>` : "";
+}
+
+function home() {
+  document.title = PROFILE.name + " | Electronics and edge-AI projects";
+  app.innerHTML = `
+  <header>
+    <h1>${esc(PROFILE.name)}</h1>
+    <p class="role">${esc(PROFILE.role)}${PROFILE.place ? ", " + esc(PROFILE.place) : ""}</p>
+    <p>${esc(PROFILE.intro)}</p>
+    ${trace()}
+    ${profileLinks()}
+  </header>
+  <h2>Projects</h2>
+  <div class="grid">${PROJECTS.map(p => `
+    <article class="card">
+      <div>${badge(p.status)}</div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.tagline)}</p>
+      ${tags(p.tags)}
+      <a class="more" href="#${esc(p.id)}">Read the project details</a>
+    </article>`).join("")}
+  </div>
+  ${PROFILE.skills && PROFILE.skills.length ? `<h2>Tools used so far</h2>${tags(PROFILE.skills)}` : ""}
+  <footer>© 2026 ${esc(PROFILE.name)}</footer>`;
+}
+
+function detail(p) {
+  document.title = p.title + " | " + PROFILE.name;
+  const links = (p.links || []).filter(l => l.url).map((l, i) => `<a class="btn${i === 0 ? " fill" : ""}" href="${esc(safeUrl(l.url))}" rel="noopener">${esc(l.label)}</a>`).join("");
+  app.innerHTML = `
+  <a class="back" href="#">All projects</a>
+  <article>
+    <div>${badge(p.status)}</div>
+    <h1 style="margin-top:10px">${esc(p.title)}</h1>
+    <p class="role">${esc(p.tagline)}</p>
+    ${tags(p.tags)}
+    ${links ? `<div class="links">${links}</div>` : ""}
+    ${(p.sections || []).map(s => `<section class="sec"><h2>${esc(s.h)}</h2>${s.p ? `<p>${esc(s.p)}</p>` : ""}${s.list ? `<ul>${s.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}</section>`).join("")}
+  </article>
+  <footer>© 2026 ${esc(PROFILE.name)}</footer>`;
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const p = PROJECTS.find(x => x.id === id);
+  p ? detail(p) : home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
