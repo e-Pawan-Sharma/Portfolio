@@ -63,9 +63,9 @@ const PROFILE = {
   place: "Karnal, Haryana",
   intro: "I build electronics and edge-AI ideas that solve practical problems. My current project reads a solar pump’s electrical signal to spot trouble early.",
   skills: ["ESP32", "Signal processing (FFT, STFT)", "Python", "Streamlit and Plotly"],
-  github: "",     // e.g. "https://github.com/yourname"
-  linkedin: "",   // e.g. "https://www.linkedin.com/in/yourname"
-  email: ""       // e.g. "you@example.com"
+  github: "https://github.com/e-Pawan-Sharma",
+  linkedin: "https://www.linkedin.com/in/pawansharma24",
+  email: "ps011744@gmail.com"
 };
 
 const PROJECTS = [
@@ -76,9 +76,9 @@ const PROJECTS = [
     status: "Concept stage",          // use "Completed" for a finished project
     tags: ["Edge-AI", "ESP32", "Solar pumps", "Signal analysis"],
     links: [
-      // { label: "Live dashboard", url: "https://your-app.streamlit.app" },
+      { label: "Live dashboard", url: "https://suryajal-dashboard-egyluk8jv8dslwm7fmgdjs.streamlit.app/" },
+      { label: "Source code", url: "https://github.com/e-Pawan-Sharma/suryajal-dashboard" }
       // { label: "Demo video", url: "https://youtu.be/..." },
-      // { label: "Source code", url: "https://github.com/yourname/repo" }
     ],
     sections: [
       { h: "The problem", p: "Haryana has more than 1.58 lakh solar pumps (July 2025 media report). A pipe restriction or low water level cuts the water delivered while the pump keeps running. RMS monitoring reports power and water output every 15 minutes, but not why the flow dropped." },
@@ -86,7 +86,7 @@ const PROJECTS = [
       { h: "How it works", list: ["Voltage and current sensors sample the pump’s electrical signal.", "An ESP32 extracts RMS, crest factor, FFT and STFT features on the device.", "A lightweight model (Random Forest or XGBoost, proposed) flags abnormal hydraulic load.", "The device shows an anomaly and raises an alert: a buzzer or LED, SMS or a missed call (proposed)."] },
       { h: "Where it stands", list: ["Ready: concept and system design, and a dashboard demo with synthetic data.", "Still to do: build the 24V lab rig, measure precision and recall, test on real pump data in Karnal, and measure farmer loss in a survey."] },
       { h: "Prototype plan", p: "Three months to a validated 24V rig with a budget of ₹9,000 and no salaries. Mentor: Dr. Shiv Kumar Goel, SIET Nilokheri. Presented at Haryana IDEATHON 2026." },
-      { h: "A note on the demo", p: "All readings, waveforms and condition labels in the dashboard are synthetic illustrations. No accuracy has been measured yet." }
+      { h: "A note on the demo", p: "All readings, waveforms and condition labels in the dashboard are synthetic illustrations. No accuracy has been measured yet. The live dashboard may take a few seconds to wake up if nobody has opened it for a while." }
     ]
   }
   /* Copy the block above (from { to }) and add a comma before it to add another project. */
